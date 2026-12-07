@@ -706,6 +706,64 @@ table.cmp{margin-top:8px} table.cmp td,table.cmp th{padding:7px 8px}
 .hgrp-edit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .hgrp-edit input{flex:1;min-width:140px}
 .hgrp .hist li:last-child{border-bottom:0}
+/* ===== 휴대폰 결과 화면 D안 (2026-12-07): 바로가기 · 한 줄 + 아래 창 · 옆으로 넘기는 할 일 카드. 컴퓨터·인쇄는 그대로 ===== */
+.rs2 .q-mnav,.rs2 .q-rxmore,.rs2 .q-swhint{display:none}
+.rs2 .q-swipe{display:contents}
+.rs2 .q-rxbody{display:grid;gap:6px}
+.q-dim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.q-dim.show{opacity:1;pointer-events:auto}
+.q-sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.22);transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:61;padding:0 16px calc(18px + env(safe-area-inset-bottom))}
+.q-sheet.show{transform:none;visibility:visible}
+.q-shh{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:14px 0 10px;background:var(--card);border-bottom:1px solid var(--line);z-index:1}
+.q-shh b{flex:1;font-size:16px;line-height:1.4}
+.q-shx{flex:none;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface2,var(--muted));color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.q-shc{padding-top:10px;gap:8px;font-size:14.5px;line-height:1.65}
+.q-shc .q-xt,.q-shc .q-fqa{margin:0}
+.q-shc .q-rxbody{display:grid;gap:6px}
+.q-shc ul{margin:0;padding-left:18px}
+body.q-shopen{overflow:hidden}
+@media screen and (max-width:560px){
+  /* 위에 붙는 바로가기 */
+  .rs2 .q-mnav{display:flex;gap:6px;position:sticky;top:0;z-index:20;margin:-6px -2px -4px;padding:8px 2px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .rs2 .q-mnav button{flex:1;font:inherit;font-size:13.5px;font-weight:600;color:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 0;cursor:pointer}
+  .rs2 [id^="sec-"],.rs2 .q-x,.rs2 .q-rx{scroll-margin-top:56px}
+  .rs2 .q-fsec{padding:14px 14px 12px}
+  /* ② 세 축 · ⑤ 질문: 상자 없이 한 줄씩, 누르면 창 */
+  .rs2 .q-x{border:0;border-radius:0;border-bottom:1px dashed var(--line);margin:0;padding:10px 0}
+  .rs2 .q-x>.q-xbody,.rs2 .q-fq>.q-fqa{display:none}
+  .rs2 .q-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .rs2 .q-x .q-xh,.rs2 .q-fqh{flex-wrap:nowrap;align-items:center}
+  .rs2 .q-x .q-xnm small{display:block;margin:0}
+  .rs2 .q-tap .q-xh::after,.rs2 .q-tap .q-fqh::after{content:"›";color:var(--sub);font-size:18px;line-height:1;margin-left:2px}
+  .rs2 .q-fqh b{flex:1;font-size:14.5px}
+  .rs2 .q-fq .q-badge{white-space:nowrap}
+  /* ③ 보완할 것: 겹친 상자 대신 선으로 나눔 */
+  .rs2 .q-gp{border:0;border-radius:0;border-top:1px solid var(--line);margin:0;padding:10px 0}
+  .rs2 .q-gp:first-of-type{border-top:0}
+  /* ④ 시간 나누기: 색 상자 3개 → 한 줄 범례 */
+  .rs2 .q-alloc-l{display:flex;flex-wrap:wrap;gap:2px 14px}
+  .rs2 .q-alloc-l div{display:flex;gap:4px;align-items:baseline;padding:0;background:none;font-size:13px;border-radius:0}
+  .rs2 .q-alloc-l b{font-size:13.5px}
+  .rs2 .q-alloc-l span:last-child{color:var(--sub)}
+  /* ④ 할 일 카드: 옆으로 넘기기 */
+  .rs2>*,.rs2 .q-rxs{min-width:0}
+  .rs2 .q-swipe{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:2px 14px 6px;scroll-padding:0 14px;scrollbar-width:none}
+  .rs2 .q-swipe::-webkit-scrollbar{display:none}
+  .rs2 .q-swipe>.q-rx{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column}
+  .rs2 .q-swipe>.q-rx:only-child{flex-basis:100%}
+  .rs2 .q-rx>summary{align-items:flex-start;flex-wrap:wrap;padding:12px 12px 6px}
+  .rs2 .q-rx>summary .q-rxt{flex:1 1 calc(100% - 40px)}
+  .rs2 .q-rx>summary .q-bd{margin-left:32px;order:3}
+  .rs2 .q-rx .q-rx-b{padding:0 12px 12px;flex:1;align-content:space-between}
+  .rs2 .q-rx .q-rxbody{display:none}
+  .rs2 .q-rxmore{display:block;justify-self:start;font:inherit;font-size:13.5px;font-weight:600;color:var(--brand);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-top:4px;cursor:pointer}
+  .rs2 .q-swhint{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;color:var(--sub);margin:2px 0 4px}
+  .rs2 .q-swhint i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+  .rs2 .q-swhint i.on{background:var(--brand)}
+  .rs2 .q-swhint span{margin-left:4px}
+  /* 다시 재는 날: 상자 한 겹 덜기 */
+  .rs2 .q-cpi{border:0;padding:0}
+}
 
 </style>
 </head>
@@ -2648,6 +2706,93 @@ function flowStepsHTML(same){
   const cell=(r,k)=>{ const j=r.stages&&r.stages[k]; if(!j) return '–'; return LAD_SHORT[k][(j.all?LAD_SHORT[k].length:j.now)-1]+(j.all?' ✓':''); };
   return `<div class="q-map q-steps"><table><thead><tr><th>측정일</th><th>로드맵</th><th>어휘</th><th>문법</th><th>독해</th></tr></thead><tbody>${recs.map((r,i)=>`<tr><td>${fmtDate(r.date,true)}${i>0&&bk(r)!==bk(recs[i-1])?' <small>(문항 바뀜)</small>':''}</td><td><b>${roadStage(r)}단계</b></td><td>${cell(r,'V')}</td><td>${cell(r,'G')}</td><td>${cell(r,'R')}</td></tr>`).join('')}</tbody></table></div>
     <p class="note">한 번 오르내린 것은 측정 오차일 수 있어요. 두 번 같은 방향이면 실력 변화로 봐요.</p>`;
+}
+
+/* ===== 휴대폰 결과 화면 D안 (2026-12-07, 사용자 "d안으로 해보자") =====
+   폭 560px 이하에서만: 위에 붙는 바로가기 · 세 축/질문은 한 줄 → 누르면 아래에서 올라오는 창 ·
+   할 일 카드는 옆으로 넘기고 "방법·교재 보기"는 창으로. 컴퓨터 화면과 인쇄는 그대로.
+   창에는 본문 요소를 복사하지 않고 옮겨 넣었다가 닫으면 제자리로 돌려놓음 (버튼 동작이 그대로 살아 있게) */
+const isMobD = () => matchMedia('screen and (max-width:560px)').matches;
+let qSheetBack = null;
+function qSheetEl(){
+  let sh = document.getElementById('qSheet');
+  if(sh) return sh;
+  const dim = document.createElement('div'); dim.className='q-dim'; dim.id='qDim';
+  sh = document.createElement('div'); sh.className='q-sheet'; sh.id='qSheet';
+  sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true'); sh.setAttribute('aria-labelledby','qShT');
+  sh.innerHTML = '<div class="q-shh"><b id="qShT"></b><button class="q-shx" type="button">✕ 닫기</button></div><div class="rs2 q-shc" id="qShC"></div>';
+  document.body.append(dim, sh);
+  dim.onclick = qSheetClose;
+  sh.querySelector('.q-shx').onclick = qSheetClose;
+  /* 창 안의 "→ 할 일" 같은 이동 버튼: 창을 먼저 닫고 원래 동작 */
+  sh.addEventListener('click', e=>{ if(e.target.closest('[data-to]')) qSheetClose(); }, true);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') qSheetClose(); });
+  window.addEventListener('popstate', qSheetClose);
+  return sh;
+}
+function qSheetOpen(title, nodes){
+  qSheetClose();
+  const sh = qSheetEl(), box = sh.querySelector('#qShC');
+  sh.querySelector('#qShT').textContent = title;
+  qSheetBack = nodes.map(n=>({n, p:n.parentNode, nx:n.nextSibling}));
+  nodes.forEach(n=>box.appendChild(n));
+  box.querySelectorAll('.q-xdet').forEach(d=>d.open=true);
+  sh.scrollTop = 0;
+  document.getElementById('qDim').classList.add('show'); sh.classList.add('show');
+  document.body.classList.add('q-shopen');
+  sh.querySelector('.q-shx').focus({preventScroll:true});
+}
+function qSheetClose(){
+  const sh = document.getElementById('qSheet'); if(!sh) return;
+  (qSheetBack||[]).slice().reverse().forEach(({n,p,nx})=>{ if(p) p.insertBefore(n, nx && nx.parentNode===p ? nx : null); });
+  qSheetBack = null;
+  sh.classList.remove('show'); document.getElementById('qDim').classList.remove('show');
+  document.body.classList.remove('q-shopen');
+}
+function mobileD(root){
+  qSheetClose();
+  const tapOpen = (el, title, getNodes) => el.addEventListener('click', e=>{
+    if(!isMobD() || e.target.closest('button,a,select,#qSheet')) return;
+    e.preventDefault(); qSheetOpen(title(), getNodes());
+  });
+  /* ② 세 축: 이름 + ✓/채울 것 한 줄, 근거는 창으로 */
+  root.querySelectorAll('.q-x').forEach(x=>{
+    const body = document.createElement('div'); body.className='q-xbody';
+    [...x.children].filter(c=>!c.classList.contains('q-xh')).forEach(c=>body.appendChild(c));
+    x.appendChild(body); x.classList.add('q-tap');
+    tapOpen(x, ()=>x.querySelector('.q-xnm').firstChild.textContent.trim(), ()=>[body]);
+  });
+  /* ⑤ 질문: 질문 + 짧은 답 배지 한 줄, 답은 창으로 */
+  root.querySelectorAll('.q-fq').forEach(q=>{
+    q.classList.add('q-tap');
+    tapOpen(q, ()=>q.querySelector('.q-fqh b').textContent, ()=>[q.querySelector('.q-fqa')]);
+  });
+  /* ④ 할 일 카드: 옆으로 넘기는 카드. 제목·이유·빈도만 카드에, 방법·교재는 창으로 */
+  const rxs = root.querySelector('.q-rxs'), cards = rxs ? [...rxs.querySelectorAll(':scope > .q-rx')] : [];
+  if(!cards.length) return;
+  const sw = document.createElement('div'); sw.className='q-swipe';
+  rxs.insertBefore(sw, cards[0]); cards.forEach(c=>sw.appendChild(c));
+  const mob = isMobD();
+  cards.forEach(c=>{
+    const b = c.querySelector('.q-rx-b'), first = b && b.querySelector(':scope > p.note');
+    if(!b) return;
+    const body = document.createElement('div'); body.className='q-rxbody';
+    [...b.children].filter(k=>k!==first).forEach(k=>body.appendChild(k));
+    b.appendChild(body);
+    const more = document.createElement('button'); more.type='button'; more.className='q-rxmore'; more.textContent='방법·교재 보기 ›';
+    b.appendChild(more);
+    const title = ()=>`할 일 ${c.querySelector('.q-rn').textContent}. ${c.querySelector('.q-rxt').textContent}`;
+    more.onclick = ()=>qSheetOpen(title(), [body]);
+    if(mob) c.open = true;
+    c.querySelector('summary').addEventListener('click', e=>{ if(isMobD()){ e.preventDefault(); qSheetOpen(title(), [body]); } });
+  });
+  if(cards.length>1){
+    const hint = document.createElement('div'); hint.className='q-swhint'; hint.setAttribute('aria-hidden','true');
+    const paint = ()=>{ const w=cards[0].offsetWidth+8, i=Math.min(cards.length-1, Math.round(sw.scrollLeft/(w||1)));
+      hint.innerHTML = cards.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('') + `<span>${i+1} / ${cards.length} · 옆으로 넘겨요</span>`; };
+    sw.addEventListener('scroll', paint, {passive:true}); paint();
+    sw.after(hint);
+  }
 }
 
 /* ===================== 미리보기 도구 (주소 끝에 #미리보기) =====================
@@ -4689,7 +4834,9 @@ function report(rec, opt={}){
         </dl></div>
     </div></details>`;
 
-  app.innerHTML=`<div class="rs2">${headHTML}${redoHTML}${stageHTML}${whyHTML}${gapHTML}${planHTML}${qaHTML2}${detailHTML}${critHTML(goal)}
+  /* 휴대폰 D안: 위에 붙는 바로가기 (컴퓨터 화면에서는 숨김, 2026-12-07) */
+  const mnavHTML=`<nav class="q-mnav noprint" aria-label="결과 바로가기"><button type="button" data-to="sec-stage">결과</button><button type="button" data-to="sec-why">이유</button><button type="button" data-to="sec-plan">할 일</button><button type="button" data-to="sec-faq">질문</button></nav>`;
+  app.innerHTML=`<div class="rs2">${headHTML}${mnavHTML}${redoHTML}${stageHTML}${whyHTML}${gapHTML}${planHTML}${qaHTML2}${detailHTML}${critHTML(goal)}
   ${backupNudgeHTML()}
   <div class="row noprint" style="margin-bottom:20px">
     ${window.self===window.top?'<button class="btn primary" id="print">인쇄 / PDF로 저장</button>':''}
@@ -4701,7 +4848,8 @@ function report(rec, opt={}){
   const openTo=id=>{ const el=document.getElementById(id); if(el){ if(el.tagName==='DETAILS') el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); } };
   app.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>openTo(b.dataset.to));
   app.querySelectorAll('[data-redo]').forEach(b=>b.onclick=()=>{ if(typeof redoArea==='function') redoArea(rec, b.dataset.redo); });
-  window.onbeforeprint=()=>app.querySelectorAll('details').forEach(d=>d.open=true);
+  if(typeof mobileD==='function') mobileD(app);   /* 휴대폰 D안 (18_flow.js) */
+  window.onbeforeprint=()=>{ if(typeof qSheetClose==='function') qSheetClose(); app.querySelectorAll('details').forEach(d=>d.open=true); };
   const keep=fn=>e=>{ report(rec, fn(e)); const el=document.getElementById('sec-plan'); el.scrollIntoView(); };
   document.getElementById('ch').onchange=keep(e=>({goal,hours:+e.target.value,keepScroll:true}));
   const pb=document.getElementById('print'); if(pb) pb.onclick=()=>window.print();
