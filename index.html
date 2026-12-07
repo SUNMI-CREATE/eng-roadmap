@@ -764,6 +764,31 @@ body.q-shopen{overflow:hidden}
   /* 다시 재는 날: 상자 한 겹 덜기 */
   .rs2 .q-cpi{border:0;padding:0}
 }
+/* ===== 지금 공부와 비교 · 다시 재는 날 (2026-12-07 시안) ===== */
+.rs2 .q-cmp2,.rs2 .q-cp2{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px;font-size:14px;line-height:1.6}
+.rs2 .q-cmpk{font-size:13px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rs2 .q-cmpc{font-weight:700;font-size:15px;margin-bottom:4px}
+.rs2 .q-cmpg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:13.5px}
+.rs2 .q-cmpb{display:grid;gap:3px}
+.rs2 .q-cmpb i{display:block;height:8px;border-radius:4px;background:var(--muted);overflow:hidden}
+.rs2 .q-cmpb i b{display:block;height:100%;border-radius:4px}
+.rs2 .q-cnow b,.rs2 .q-cmpl i.q-cnow{background:#9ca3af}
+.rs2 .q-crec b,.rs2 .q-cmpl i.q-crec{background:var(--brand)}
+.rs2 .q-cmpd{font-weight:700;font-size:13px;white-space:nowrap;text-align:right}
+.rs2 .q-up{color:var(--ok-ink,#1b6b4a);font-weight:700} .rs2 .q-dn{color:var(--warn-ink,#b3261e)} .rs2 .q-eq{color:var(--sub);font-weight:400}
+.rs2 .q-cmpl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--sub);margin-top:2px}
+.rs2 .q-cmpl i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.rs2 .q-cmpv{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.rs2 .q-cmp0{border-top:1px solid var(--line);padding-top:10px}
+.rs2 .q-cpd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rs2 .q-cpd b{font-size:20px}
+.rs2 .q-goal{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rs2 .q-gbox{flex:none;width:18px;height:18px;border:2px solid var(--brand);border-radius:5px;margin-top:3px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.rs2 .q-gok .q-gbox{background:var(--brand)}
+.rs2 .q-goal small{display:block;color:var(--sub);font-size:12.5px}
+.rs2 .q-cpif{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:8px;font-size:13.5px}
+.rs2 .q-cpif>span:nth-child(odd){white-space:nowrap;font-weight:700}
+.rs2 .q-cpn{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 
 </style>
 </head>
@@ -1679,13 +1704,13 @@ const CUR_KEYS = [['read','원서 읽기·영어 듣기·회화'],['voc','단어
 /* 단어 암기: 일주일에 외우는 단어 수의 알맞은 범위 (이 앱의 가정).
    처방 카드의 "하루 10개(초등) / 20개(중고등) × 주 5회"와 맞춥니다. */
 const VOC_WEEK = {1:[0,30], 2:[30,70], 3:[50,100], 4:[100,150], 5:[120,200]};
-const VOC_COUNT = [5,10,15,20,30,40,50];   // 한 번에 외우는 개수 보기
-const VOC_MIN_PER_WORD = 1;                // 주당 공부 시간 합계에 넣을 때 단어 1개 = 약 1분으로 계산
+const VOC_COUNT = [5,10,15,20,30,40,50,60,80,100,150,200];   // 한 번에 외우는 개수 보기 (2026-12-07 사용자: 최대 50개는 적음 → 200개까지)
+const VOC_MIN_PER_WORD = 0.5;              // 주당 공부 시간 합계에 넣을 때 단어 1개 = 약 0.5분 (2026-12-07 사용자: 1분 → 0.5분, 100개 ≈ 50분)
 /* 일주일에 외우는 단어 수: 입력값(주 몇 회 × 한 번에 몇 개). 예전 기록(시간으로 입력)은 1분 = 1개로 환산 */
 function vocWeek(rec){
   const v=rec.curRaw && rec.curRaw.voc;
   if(v && v.n!=null) return v.f*v.n;
-  if(rec.cur && rec.cur.voc!=null) return R(rec.cur.voc*60/VOC_MIN_PER_WORD);
+  if(rec.cur && rec.cur.voc!=null) return R(rec.cur.voc*60);   // 예전 기록은 1분 = 1개로 저장됨 (VOC_MIN_PER_WORD를 바꿔도 그대로)
   return null;
 }
 const vocDay = ([a,b]) => `하루 ${R(a/5)}~${R(b/5)}개`;
@@ -1859,17 +1884,31 @@ function parentAnswers(rec, c){
     const fit=Math.max(...d.map(Math.abs))<=15;
     const overMain = over===al.indexOf(Math.max(...al));
     if(!fit && !overMain) mismatch={over, under};
-    qs.push({q:'지금 하는 공부, 방향이 맞나요?',
+    /* 2026-12-07 결과 화면 "지금 공부와 비교" 시안: 결론 한 문장 + 영역별 지금/권장 막대 + 일주일에 바꿀 시간(분).
+       주 15분 안쪽 차이는 "그대로". 배지는 잘 맞아요 / 조금 조정해요 / 조정이 필요해요 세 가지 */
+    const CNM=['원서 다독','문법·구문','수능형'], SNM=['원서','문법·구문','수능형'];
+    const rows=[0,1,2].map(i=>{ const dm=R((hours*al[i]/100-hrs[i])*60/5)*5; return {nm:CNM[i], now:pct[i], rec:al[i], dm: Math.abs(dm)<=15?0:dm}; });
+    const inc=rows.map((r,i)=>r.dm>0?SNM[i]:null).filter(Boolean), dec=rows.map((r,i)=>r.dm<0?SNM[i]:null).filter(Boolean);
+    const lst = a => a.length>1 ? `${jo(a[0],'과','와')} ${a.slice(1).join(', ')}` : a[0];
+    const concl = !inc.length && !dec.length ? '지금 배분 그대로 이어 가요.'
+      : dec.length && inc.length ? `${jo(lst(dec),'을','를')} 줄이고, 그 시간을 ${lst(inc)}에 ${inc.length>1?'나눠':'옮겨'} 주세요.`
+      : inc.length ? `${lst(inc)}에 시간을 더해 주세요.` : `${jo(lst(dec),'을','를')} 줄여 주세요.`;
+    const cmpBadge = !inc.length && !dec.length ? ['잘 맞아요','ok'] : fit ? ['조금 조정해요','info'] : ['조정이 필요해요','warn'];
+    const vocAct = vw>vr[1] ? ['줄여요','dn'] : vw<vr[0] ? ['늘려요','up'] : ['알맞아요','eq'];
+    const cmp = {badge:cmpBadge[0], tone:cmpBadge[1], concl, rows,
+      voc:{txt:`지금 ${vw?`주 ${vw}개`:'안 함'} → 주 ${vr[0]}~${vr[1]}개 (${vocDay(vr)})`, act:vocAct[0], cls:vocAct[1], eta: eta ? `지금 속도라면 이 단어 단계(약 ${vNeed.toLocaleString()}단어)까지 대략 ${eta}개월 걸려요` : ''},
+      basis:`지금: 입력한 주 ${fmtMin(tot*60)} · 권장: 주 ${fmtMin(hours*60)} 기준 · 회화는 원서 다독 쪽으로 계산했어요`};
+    qs.push({q:'지금 하는 공부, 방향이 맞나요?', cmp,
       /* 넘친 영역이 이 단계의 중심 영역이면 "많다"보다 "부족한 쪽을 더하자"로 말합니다 */
       badge: fit ? (vocOff ? '단어 암기만 조정해요' : '잘 맞아요') : overMain ? `${jo(AREA_NM[under],'이','가')} 조금 부족해요` : `${jo(AREA_NM[over],'이','가')} 너무 많아요`,
       tone: fit ? (vocOff?'info':'ok') : overMain ? 'info' : 'warn',
       ans: fit ? '다독·구문·문제풀이 배분은 권장 비중과 거의 같아요.'
         : overMain ? `지금 단계의 중심인 ${jo(`<b>${AREA_NM[over]}</b>`,'은','는')} 잘하고 있어요(${pct[over]}%, 권장 ${al[over]}%). 그중 일부를 ${jo(`<b>${AREA_NM[under]}</b>`,'으로','로')} 돌려 주세요 (지금 ${pct[under]}% → 권장 ${al[under]}%).`
-        : `지금 <b>${AREA_NM[over]}</b>에 주 ${fmtMin(hrs[over]*60)}(${pct[over]}%)를 쓰고 있는데, 권장은 ${al[over]}%예요. 그 시간을 ${jo(`<b>${AREA_NM[under]}</b>`,'으로','로')} 옮겨 주세요.`,
+        : `지금 <b>${AREA_NM[over]}</b>에 주 ${jo(fmtMin(hrs[over]*60),"을","를")}(${pct[over]}%) 쓰고 있는데, 권장은 ${al[over]}%예요. 그 시간을 ${jo(`<b>${AREA_NM[under]}</b>`,'으로','로')} 옮겨 주세요.`,
       extra:`<table class="cmp"><tr><th>영역</th><th>지금</th><th>권장</th></tr>${AREA_NM.map((n,i)=>`<tr><td class="l">${n}</td><td>${pct[i]}% <span class="note">(주 ${fmtMin(hrs[i]*60)})</span></td><td><b>${al[i]}%</b> <span class="note">(주 ${wk(al[i])})</span></td></tr>`).join('')}</table><p class="note" style="margin-top:6px">단어 암기를 뺀 공부 주 ${fmtMin(tot*60)} 기준이에요. 회화는 원서 다독(영어감) 쪽으로 계산했어요.</p>${vocBox}`,
       link:'sec-plan1', linkTxt:'권장 비중 보기', rule:Q4RULE(st,al)});
   } else {
-    qs.push({q:'지금 하는 공부, 방향이 맞나요?', badge:'입력하지 않았어요', tone:'info',
+    qs.push({q:'지금 하는 공부, 방향이 맞나요?', badge:'입력하지 않았어요', tone:'info', cmp:{none:true},
       ans:`공부 시간은 입력하지 않았어요. 권장 비중은 다독 ${al[0]}% · 구문 ${al[1]}% · 수능형 ${al[2]}%예요.`,
       extra:'<p class="note" style="margin-top:8px">다음 진단 때 "일주일 영어 공부"를 입력하면 지금 공부와 권장 비중을 비교해 드려요.</p>', link:'sec-plan1', linkTxt:'권장 비중 보기', rule:Q4RULE(st,al)});
   }
@@ -2354,7 +2393,7 @@ function critHTML(goal){
     </details>
     <details><summary>지금 공부와 비교 · 단어 암기 · 원서 읽기</summary><ul>
       <li>입력한 "주 몇 회 × 한 번에 몇 분"을 주당 시간으로 바꿔 권장 비중과 비교해요. 세 영역 모두 차이가 15%p 이내면 "잘 맞아요"</li>
-      <li>단어 암기 알맞은 양: ${[1,2,3,4,5].map(i=>`${i}단계 주 ${VOC_WEEK[i][0]}~${VOC_WEEK[i][1]}개`).join(', ')}. 주당 공부 시간 합계에는 단어 1개를 약 1분으로 넣어요</li>
+      <li>단어 암기 알맞은 양: ${[1,2,3,4,5].map(i=>`${i}단계 주 ${VOC_WEEK[i][0]}~${VOC_WEEK[i][1]}개`).join(', ')}. 주당 공부 시간 합계에는 단어 1개를 약 0.5분으로 넣어요 (100개면 약 50분)</li>
       <li>읽기 습관: 이해 45% 이하 + 분당 120단어 이상 → 내용을 놓침 / 이해 60% 이상 + 분당 70단어 미만 → 느림</li>
       <li>원서를 줄여도 되는 때: 4단계 이상 + 영어감 ${READ_STAGE[4].nm} 이상</li>
     </ul></details>
@@ -3785,7 +3824,7 @@ function profileForm(){
     T.profile=profileFromRec(r); profileForm();
   });
   /* 활동별 입력의 합계를 바로 보여 주고, 모두 "안 함"이면 대략적인 주당 시간을 고르게 합니다 */
-  /* 주당 분 합계. 단어 암기는 개수 × 약 1분으로 넣습니다 */
+  /* 주당 분 합계. 단어 암기는 개수 × 약 0.5분(VOC_MIN_PER_WORD)으로 넣습니다 */
   const curTotal=()=>CUR_KEYS.reduce((t,[k])=>t+(+document.getElementById('curf-'+k).value)*(+document.getElementById('curm-'+k).value)*(k==='voc'?VOC_MIN_PER_WORD:1),0);
   const showTotal=()=>{ const m=curTotal();
     document.getElementById('cur-total').innerHTML = m>0 ? `합계: <b>주 ${fmtMin(m)}</b>` : '';
@@ -3803,7 +3842,7 @@ function profileForm(){
       book: bookKnown?+book:null, bookLv: bookKnown?+book:null, bookSrc: bookKnown?'self':'none', bookOrig: null,
       interest:+r('interest'),
       curRaw:(()=>{ const c={}; CUR_KEYS.forEach(([k])=>c[k]= k==='voc' ? {f:+v('curf-'+k), n:+v('curm-'+k)} : {f:+v('curf-'+k), m:+v('curm-'+k)}); return c; })()};
-    /* 주 몇 회 × 한 번에 몇 분(단어는 몇 개 × 약 1분) → 주당 시간 (안 한 활동은 0) */
+    /* 주 몇 회 × 한 번에 몇 분(단어는 몇 개 × 약 0.5분) → 주당 시간 (안 한 활동은 0) */
     const cr=T.profile.curRaw, ch={};
     CUR_KEYS.forEach(([k])=>ch[k]=R(cr[k].f*(k==='voc'?cr[k].n*VOC_MIN_PER_WORD:cr[k].m)/60*10)/10);
     T.profile.cur = Object.values(ch).some(x=>x>0) ? ch : null;
@@ -4763,7 +4802,17 @@ function report(rec, opt={}){
   const q4=P.qs[3];
   const allocHTML=`<div class="q-alloc" aria-hidden="true">${al.map((v,i)=>v>0?`<i style="width:${v}%;background:${['var(--feel)','var(--acc)','var(--spd)'][i]}"></i>`:'').join('')}</div>
     <div class="q-alloc-l">${AREAS.filter(A=>A.ai>=0).map(A=>`<div class="q-a${'fas'[A.ai]}"><span>${A.nm.replace(/^\S+\s/,'')}</span><b>${al[A.ai]}%</b><span>주 ${wk(A.ai)}</span></div>`).join('')}</div>`;
-  const cmpHTML = q4 ? `<div class="q-cmpnow"><p><b>지금 공부와 비교 · ${q4.badge}</b><br>${q4.ans}</p>${q4.extra?`<details class="q-dt"><summary>자세히</summary><div class="q-sm">${q4.extra}</div></details>`:''}</div>` : '';
+  /* 지금 공부와 비교 (2026-12-07 시안): 결론 한 문장 → 영역별 지금/권장 막대 + 일주일에 바꿀 시간 → 단어 암기 한 줄. 접기 없음.
+     입력하지 않았으면 권장 비중은 바로 위 막대에 있으니 안내 한 줄만 */
+  const cm=q4&&q4.cmp, dTxt=m=>m>0?`+${fmtMin(m)}`:m<0?`−${fmtMin(-m)}`:'그대로';
+  const cmpHTML = !cm ? '' : cm.none
+    ? `<p class="note q-cmp0">💡 지금 하는 공부 시간을 입력하지 않아서 비교는 건너뛰었어요. 다음 진단 때 "일주일 영어 공부"를 넣으면, 위 권장 시간과 맞는지 여기서 비교해 드려요.</p>`
+    : `<div class="q-cmp2"><p class="q-cmpk">지금 공부와 비교 <span class="q-badge q-t${cm.tone}">${cm.badge}</span></p>
+      <p class="q-cmpc">${cm.concl}</p>
+      <div class="q-cmpg">${cm.rows.map(r=>`<span class="q-cmpn">${r.nm}</span><span class="q-cmpb" role="img" aria-label="지금 ${r.now}%, 권장 ${r.rec}%"><i class="q-cnow"><b style="width:${Math.min(100,r.now)}%"></b></i><i class="q-crec"><b style="width:${r.rec}%"></b></i></span><span class="q-cmpd ${r.dm>0?'q-up':r.dm<0?'q-dn':'q-eq'}">${dTxt(r.dm)}</span>`).join('')}</div>
+      <div class="q-cmpl"><span><i class="q-cnow"></i>지금</span><span><i class="q-crec"></i>권장</span><span>오른쪽: 일주일에 바꿀 시간</span></div>
+      <p class="q-cmpv"><b>단어 암기</b> ${cm.voc.txt} <span class="q-cmpd q-${cm.voc.cls}">${cm.voc.act}</span>${cm.voc.eta?`<br><span class="note">${cm.voc.eta}</span>`:''}</p>
+      <p class="note">${cm.basis}</p></div>`;
   const ctrlHTML=`<div class="ctrl noprint">
       <div><label>주당 학습 시간 바꿔 보기</label><select id="ch">${[...new Set([1,2,3,4,5,6,8,10,12,hours,rec.hours])].sort((a,b)=>a-b).map(h=>`<option value="${h}" ${h===hours?'selected':''}>주 ${fmtMin(h*60)}${h===rec.hours?' (지금)':''}</option>`).join('')}</select></div>
     </div>`;
@@ -4782,13 +4831,26 @@ function report(rec, opt={}){
   const ggTxt=gg.map(x=>`${x.txt}${x.ok?' ✓':''}`).join(' + ');
   /* 다음 측정 조건 (짧게): 조건마다 한 줄 */
   const ggLis=gg.map(x=>`<li>${x.sh||x.txt}${x.ok?' ✓':''}</li>`).join('');
-  const cpHTML = cp1 ? `<div class="q-cp">
-      <div class="q-cpi q-cpnow"><div class="q-cph"><span class="q-cpb">1차 · ${cp1.months}개월 뒤</span><span>${iso(cp1.date)} · ${semAtLabel(rec,cp1.date)}</span></div>
-        <ul>${!info ? '<li>이 기록은 예전 방식이라 다음 단계 조건을 문제집 단계로 말할 수 없어요. 다시 진단하면 알려 드려요</li>'
-          : st<5?`<li>아래를 모두 채우면 <b>${st+1}단계(${STAGES[st+1].name})</b>로 비중을 바꿔요<ul>${ggLis}</ul></li><li>아니면 지금 비중을 ${months}개월 더 유지해요</li>`
-          : `<li>이 단계를 끝까지 하려면<ul>${ggLis}</ul></li>`}
-          <li>"지금 볼 책"은 그때 다시 재서 정해요</li></ul></div>
-      ${cp2?`<div class="q-cpi" style="margin-top:8px"><div class="q-cph"><span class="q-cpb">2차 · ${cp2.months}개월 뒤 (예정)</span><span>${iso(cp2.date)} · ${semAtLabel(rec,cp2.date)}</span></div></div>`:''}
+  /* 다시 재는 날 (2026-12-07 시안): "1차·2차" 대신 다음 진단 날짜를 크게 → 그때까지 목표(체크 상자 + 지금 어디인지) →
+     둘 다 채우면 / 못 채우면 → 그다음 진단은 한 줄 */
+  const kDate=d=>{ const x=new Date(d); return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일`; };
+  const gLbl={A:'문법',F:'영어감',S:'독해'};
+  const gateRow=x=>{ const jg=S&&S.G; let t, now='';
+    if(x.ax==='A'){ t=`${jo(`<b>${GSTAGE[x.s].nm}</b>`,'을','를')} 다 익혀요`; if(jg) now=`${GSTAGE[jg.all?5:jg.now].nm} · ${jg.all?'다 익힘':jg.near?'거의 익힘':'익히는 중'}`; }
+    else if(x.ax==='F'){ t=`<b>${READ_STAGE[x.s].nm}</b> 수준 이상으로 올라가요`; now=READ_STAGE[info.feel].nm; }
+    else { t = x.all ? `${jo(`<b>${READ_STAGE[5].nm}</b>`,'을','를')} 다 익혀요` : `<b>${READ_STAGE[5].nm}</b> 단계로 올라가요`; now=READ_STAGE[info.rd||1].nm; }
+    return `<div class="q-goal${x.ok?' q-gok':''}"><span class="q-gbox" aria-hidden="true">${x.ok?'✓':''}</span><span><b>${gLbl[x.ax]}</b> ${t}<small>${x.ok?'이미 채웠어요':now?`지금: ${now}`:''}</small></span></div>`; };
+  const cpHTML = cp1 ? `<div class="q-cp2">
+      <p class="q-cmpk">다시 재는 날 · 다음 진단</p>
+      <div class="q-cpd"><b>${kDate(cp1.date)}</b><span class="note">${cp1.months}개월 뒤 · ${semAtLabel(rec,cp1.date)}</span></div>
+      ${!info ? '<p class="note">이 기록은 예전 방식이라 다음 단계 목표를 문제집 단계로 말할 수 없어요. 다시 진단하면 알려 드려요.</p>'
+        : `<p class="q-cmpk" style="margin-top:10px">그때까지 목표${gg.length>1?` ${gg.length}가지`:''}</p>${gg.map(gateRow).join('')}
+        ${st<5 && gg.length && gg.every(x=>x.ok) ? `<p class="note" style="margin-top:6px">목표는 이미 채웠지만, 학년 기준으로 지금 ${st}단계를 이어 가요. 다음 진단에서 다시 정해요.</p>`
+          : st<5 ? `<div class="q-cpif"><span class="q-up">${gg.length>1?'둘 다 채우면':'채우면'}</span><span><b>${st+1}단계(${STAGES[st+1].name})</b>로 올라가고, 시간 나누기를 새로 정해요</span>
+          <span class="q-eq">못 채우면</span><span>지금 시간 나누기를 ${months}개월 더 이어 가요</span></div>`
+          : `<p class="note" style="margin-top:6px">마지막 단계라, 이 목표를 채울 때까지 지금 시간 나누기를 이어 가요.</p>`}`}
+      <p class="note" style="margin-top:6px">어느 쪽이든 "지금 볼 책"은 그날 다시 재서 정해요.</p>
+      ${cp2?`<p class="q-cpn">그다음 진단 ${kDate(cp2.date)} · ${st}단계는 ${months}개월마다 다시 재요</p>`:''}
     </div>` : '';
   /* "○○ 무렵 목표 도달" 예상은 성장 모델에 근거가 없어 화면에서 뺌 (2026-12-02 신뢰도·타당도 제안 A) */
   const planHTML=`<section class="card q-fsec" id="sec-plan">
@@ -4798,7 +4860,7 @@ function report(rec, opt={}){
     <div class="q-rxs">${showFirst&&fsIdx<0?fsHTML():''}${rxList}</div>
     <p class="note">${RX_NOTE}</p>
     ${cmpHTML}
-    <div class="q-blk"><h3>다시 재는 날 — ${months}개월마다 앱으로</h3>${cpHTML}</div>
+    ${cpHTML}
     ${ctrlHTML}
   </section>`;
 
