@@ -789,6 +789,12 @@ body.q-shopen{overflow:hidden}
 .rs2 .q-cpif{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:8px;font-size:13.5px}
 .rs2 .q-cpif>span:nth-child(odd){white-space:nowrap;font-weight:700}
 .rs2 .q-cpn{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+/* 수능형 유형별 맞음·틀림 (2026-12-07) */
+.rs2 .q-cst{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.rs2 .q-cst span{font-size:13px;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.rs2 .q-cok1{background:var(--ok-soft);color:var(--ok-ink)}
+.rs2 .q-cno1{background:var(--warn-soft);color:var(--warn-ink);font-weight:700}
+.rs2 .q-csn{display:block;margin-top:4px}
 
 </style>
 </head>
@@ -2371,7 +2377,7 @@ function critHTML(goal){
       <li><b>어휘 단계의 흔들림 막기</b>(v9): 같은 이름의 지난 회차가 있으면, 어휘량이 경계(400·1,200·2,500·4,500)에서 ±150단어 안에 있을 때는 지난번 어휘 단계를 그대로 써요. 경계 근처에서 측정 오차만으로 단계가 오락가락하지 않게 하려는 거예요</li>
       <li><b>정상 차이와 신호</b>(v9): 어휘 단계 경계와 어휘 은행 구간이 서로 달라서, 같은 실력이어도 독해 단계가 어휘 단계보다 0칸 또는 1칸 높게 나와요. 이 0~1칸은 정상으로 봐요. 독해가 어휘보다 <b>3칸 이상</b> 앞서면 "단어가 받쳐 줘야 다음 단계가 편해요", 어휘보다 <b>2칸 이상</b> 낮고 단어가 400개 이상이면 "단어는 충분한데 문장이 막혀요(문장 구조를 볼 때)". 둘 다 ↻가 아닐 때만 보여 줘요</li>
       <li><b>기대치와 모자란 칸 수</b>(v9): 기대 독해 단계 = 문법을 다 익힌 단계 수 + 1(최대 5), 기대 어휘 단계 = 그보다 한 칸 아래예요. 독해·어휘가 기대보다 몇 칸 모자란지로 판정해요. 기대치는 이 앱이 가상 아이로 맞춘 값이라 실제 기록이 쌓이면 다시 맞춰요</li></ul>
-      <table>${row('1단계 노출기','그 밖 (영어감 '+READ_STAGE[1].nm+'·'+READ_STAGE[2].nm+')')}${row('2단계 다독기','영어감 '+READ_STAGE[3].nm+' 이상, 또는 문법을 쟀고 "문장이 막힘" 신호(독해 '+READ_STAGE[2].nm+' 이상)')}${row('3단계 구문 전환기','문법 '+GSTAGE[1].nm+' 다 익힘 (기대 독해 '+READ_STAGE[2].nm+')')}${row('4단계 정독 심화기','문법 '+GSTAGE[2].nm+' 다 익힘 (기대 독해 '+READ_STAGE[3].nm+')')}${row('5단계 수능 실전기','문법 '+GSTAGE[4].nm+' 다 익힘 + 독해 '+READ_STAGE[5].nm+' 공부 중 이상')}</table>
+      <table>${row('1단계 노출기','그 밖 (영어감 '+READ_STAGE[1].nm+'·'+READ_STAGE[2].nm+')')}${row('2단계 다독기','영어감 '+READ_STAGE[3].nm+' 이상, 또는 문법을 쟀고 "문장이 막힘" 신호(독해 '+READ_STAGE[2].nm+' 이상)')}${row('3단계 구문 전환기','문법 '+GSTAGE[1].nm+' 다 익힘 (기대 독해 '+READ_STAGE[2].nm+')')}${row('4단계 정독 심화기','문법 '+GSTAGE[2].nm+' 다 익힘 (기대 독해 '+READ_STAGE[3].nm+')')}${row('5단계 수능 실전기','문법 '+GSTAGE[4].nm+' 다 익힘 + 독해가 '+READ_STAGE[5].nm+' 단계에 들어섬')}</table>
       <p class="note">"다 익힘"은 위 판정과 같아요 (80% 이상). 단계는 <b>문법으로 정해요</b>. 독해·어휘가 기대보다 한 칸 모자라는 정도로는 단계를 내리지 않고, 두 칸 이상 모자랄 때만 내려요. 중·고등학생은 문법 기준에서 한 칸만, 초등은 최대 두 칸까지 내리고, 단계를 내렸을 때는 "단계는 그대로 두고"라는 말을 쓰지 않고 몇 칸 내렸는지 그대로 알려 줘요. 문법을 한 단계라도 다 익혔거나 독해가 "${READ_STAGE[2].nm}" 이상이면 최소 2단계예요(1단계는 문법도 아직이고 독해가 "${READ_STAGE[1].nm}"인 아이만). 한 칸 모자랄 때는 이유에 따라 보강해요: 어휘만 낮으면 "보완할 것 1번 = 어휘", 독해만 낮으면 "보완할 것 1번 = 독해(아는 문법을 글에 적용하는 정독 + 쉬운 글 다독)", 둘 다 낮으면 단계는 그대로 두고 "보완할 것 1번 = 독해", 다독 비중을 10% 늘리고 구문을 10% 줄여요. 독해가 한 칸 낮게 나와서 보완할 것 1번이 독해가 된 경우에는 측정 오차일 수 있어서 바로 <b>독해만 다시 재기</b>로 확인할 수 있어요. 문법을 재지 않은 코스(첫걸음 등)는 영어감만으로 정하고 최대 2단계예요. 학년은 단계 판정에는 쓰지 않고, 비중을 고를 때와 <b>단계 상한</b>(초4 이하 최대 2단계, 초5~6 최대 3단계, 중3 이하 최대 4단계 — 비중 상한 때문에 그 단계 공부를 할 수 없는 학년은 단계를 그 아래로 표시하고 "문법은 앞서 있어요"를 붙여요)에만 써요. 계산 순서는 ① 문법 기준 단계 → ② 학년 상한 → ③ 영어감 내림 → ④ 바닥(최소 2단계)이에요. 기대 어휘 단계는 "문법 기준 기대보다 한 칸 아래, 또는 독해보다 한 칸 아래 중 높은 쪽"이에요. 지난 측정(4주 안)과 단계가 두 칸 이상 다르면 한 칸만 옮겨 보여 주고 다음 측정에서 한 번 더 확인해요.</p>
       <table>${[1,2,3,4,5].map(i=>row(`${i}단계 ${STAGES[i].name} 비중`, BASE[i].join(' : ')+'% (다독 : 구문 : 수능형)')).join('')}</table>
       <p class="note">비중은 조사한 1등급 사례·전문가 의견(조사_1등급비중.md)의 4갈래(다독·단어·문법·수능형)에서 단어를 빼고 다시 나눈 <b>이 앱의 출발점</b>이에요. 단어는 따로 일주일 개수로 안내해요. 학년에 따라 조정해요: 초4 이하 구문 10% 이하, 초등은 수능형 0%, 중3까지 수능형 최대 10%, 중학생 이상은 다독 최대 60%, 3단계 이상에서 고2 이상은 수능형 최소 35~45%(1·2단계는 고등에서도 수능형 10% 이하), "단어는 충분한데 문장이 막힘" 신호면 구문 +5(학년 상한보다 먼저 적용), 어휘·독해가 둘 다 모자라면 다독 +10(맨 마지막에 적용, 구문은 10% 이상 남김). 다시 재는 간격은 1~2단계 6개월, 3단계 이상 3개월이에요.</p>
@@ -2381,7 +2387,7 @@ function critHTML(goal){
       <li>세 축은 따로 점수를 매기지 않고, 위 <b>어휘·문법·독해 문제집 단계</b>로 정해요. 화면에는 0~100 점수나 학년 기대 점수를 쓰지 않아요 (같은 결과를 숫자로 바꾼 값이라 새 정보가 없어서)</li>
       <li><b>영어감</b> = 독해 단계와 "어휘가 받쳐 주는 독해 단계" 중 낮은 쪽 (아래 "로드맵 단계와 영어감"). 1단계 → 2단계를 가르고, 문법보다 두 칸 이상 모자라면 단계를 내려요</li>
       <li><b>정확한 해석</b> = 문법에서 다 익힌 단계 수. 2 → 3 → 4 → 5단계 조건이에요</li>
-      <li><b>빠르고 정확한 독해</b> = 독해 단계 중 리딩 실력 · 수능 독해. 독해가 리딩 실력 단계부터 이 축을 봐요. 4 → 5단계 조건(독해 수능 독해 공부 중 이상)이에요. 고등 코스의 수능형 6문항은 참고로만 함께 보여 주고 판정에는 쓰지 않아요</li>
+      <li><b>빠르고 정확한 독해</b> = 독해 단계 중 리딩 실력 · 수능 독해. 독해가 리딩 실력 단계부터 이 축을 봐요. 4 → 5단계 조건은 독해가 수능 독해 단계에 들어서는 것이에요. 고등 코스의 수능형 6문항은 참고로만 함께 보여 주고 판정에는 쓰지 않아요</li>
       <li>축 카드의 "○단계 기준 ✓"는 지금 단계 조건을 채웠다는 뜻이고, "○단계까지 N단원 / 조건 남음"은 다음 단계로 가는 조건 중 남은 것이에요</li>
       <li>성장 기록과 지난번 비교도 점수 대신 단계로 보여 줘요. 점수는 문제집 단계가 없는 옛 기록의 단계를 정할 때만 안에서 써요</li>
     </ul></details>
@@ -2540,7 +2546,7 @@ const FX_TAG = {ok:'q-xok', no:'q-xno', un:'q-xun', na:'q-xna'};
 const fxTag = (cls, t) => `<span class="q-xtag ${FX_TAG[cls]||'q-xna'}">${t}</span>`;
 
 /* 세 축의 지금 위치와 이 단계 기준 */
-function flowAxes(rec, info, st, gg, weak){
+function flowAxes(rec, info, st, gg, weak, hasS){
   const S=rec.stages||{}, g=rec.grade, out={};
   const gate = ax => gg.filter(x=>x.ax===ax && !x.ok);
   const nxt = st<5 ? `${st+1}단계(${STAGES[st+1].name})` : '이 단계 완성';
@@ -2566,6 +2572,9 @@ function flowAxes(rec, info, st, gg, weak){
     else if(gf.length){ cls='un'; tag=`${st+1}단계까지 남음`; txt = txt.includes('</dl>') ? txt.replace('</dl>', `<dt>${nxt} 조건</dt><dd>${gf[0].txt}</dd></dl>`) : txt+`<br>${nxt} 조건: ${gf[0].txt}`; }
     else if(weak==='V'||(weak==='R'&&!(st>=5&&info.rd>=5))){ cls='un'; tag=`${st}단계 기준 ✓ · ${weak==='V'?'단어':'독해'} 보완`; }
     else { cls='ok'; tag=`${st}단계 기준 ✓`; }
+    /* 2026-12-07 사용자: 지문 수가 적어 대략적인 값이고, 정확히 재려면 지문을 더 풀어야 한다고 안내 */
+    const nP=(rec.flu||[]).filter(f=>!f.skipped).length;
+    if(S.R && nP && !(rec.carried&&rec.carried.R)) txt += `<span class="note q-csn">📌 독해는 지문 ${nP}개(${nP*3}문제)로 잰 대략적인 값이에요. 정확히 재려면 더 많은 지문을 풀어야 해요. 다음 측정에서도 같은 단계가 나오면 믿을 만해요.</span>`;
     out.F={nm:AXN.F, what:'어휘 + 독해', cls, tag, txt, rows:['V','R'], kv:txt.startsWith('<dl')};
   }
   /* 정확한 해석 = 문법 단계 */
@@ -2616,6 +2625,13 @@ function flowAxes(rec, info, st, gg, weak){
       else { cls='ok'; tag='수능 독해'; txt= j.fresh&&!j.all ? `${READ_STAGE[4].nm}까지 다 익혔어요. ${nm} 수준은 이번에 재지 않았어요.${csTxt}` : `지금 ${nm} 단계예요.${csTxt}`; }
       if(now>=4 && !csTxt && g>=7) txt+=' 수능형 6문항은 고등 코스에서 풀 수 있어요.';
       if(FX_UNS(j) && !j.fresh) txt+=' (아직 분명하지 않아요)';
+      /* 2026-12-07 기획안_독해세부유형 1단계: 수능형 유형별 맞음(●)·틀림(○). 유형마다 1문제라 "약해요"가 아니라 "이번에 틀린 유형"으로 */
+      const ci = csTxt ? csatTypeRes(rec) : [];
+      if(ci.length){
+        const wr=ci.filter(x=>!x.ok).map(x=>x.t);
+        txt += `<span class="q-cst">${ci.map(x=>`<span class="${x.ok?'q-cok1':'q-cno1'}">${x.t} ${x.ok?'●':'○'}</span>`).join('')}</span>`
+          + `<span class="note q-csn">${wr.length ? `💡 이번에 틀린 유형: <b>${wr.join('·')}</b>. 수능형 6문제(유형마다 1문제)로 본 대략적인 결과라, 정확히 재려면 유형마다 지문을 더 풀어야 해요. ${hasS ? '할 일의 수능형 연습에 이 유형 푸는 법을 넣었어요.' : '이렇게 연습해요: '+csatWrongTips(rec).join(' / ')}` : '💡 여섯 유형을 모두 맞혔어요. 6문제(유형마다 1문제)로 본 대략적인 결과예요.'}</span>`;
+      }
       const gs=gate('S');
       if(gs.length){ cls= weak==='R'&&st>=5 ? 'no' : 'un'; tag=`${st<5?'5단계':'완성'} 조건 남음`; txt+=`<br>${nxt} 조건: ${gs[0].txt}`; }
       out.S={nm:AXN.S, what:'독해', cls, tag, txt, rows:[]};
@@ -2833,6 +2849,23 @@ function mobileD(root){
     sw.after(hint);
   }
 }
+
+/* ===== 수능형 유형별 결과 (2026-12-07 기획안_독해세부유형 1단계) =====
+   rec.csatItems: {id, type, ok}. 유형 순서는 고정, 같은 유형이 두 번 나오면 하나라도 틀리면 틀림 */
+const CSAT_TIP = {
+  '주제':'주제: 첫 문장·마지막 문장과 되풀이되는 말을 찾아 글 전체를 한 문장으로 말해 보기',
+  '요지':'요지: 글쓴이가 주장하는 문장(should·must·중요하다 같은 말)을 찾아 밑줄 긋기',
+  '빈칸':'빈칸: 빈칸 앞뒤 문장에서 같은 뜻을 되풀이하는 말을 먼저 찾고 보기 고르기',
+  '순서':'순서: 연결어(However·So)와 대명사(it·they)가 가리키는 말에 표시하며 순서 잇기',
+  '삽입':'삽입: 주어진 문장의 대명사·연결어가 이어질 자리와 앞뒤 흐름이 끊기는 곳 찾기',
+  '요약':'요약: 문단마다 핵심을 한 줄로 쓰고, 두 빈칸에 들어갈 말을 그 줄에서 찾기'
+};
+function csatTypeRes(rec){
+  const it=(rec.csatItems||[]).filter(x=>x && x.type && x.ok!==undefined);
+  if(!it.length || (rec.csat && (rec.csat.taste || rec.csat.skipped))) return [];
+  return CSAT_TYPES.filter(t=>it.some(x=>x.type===t)).map(t=>({t, ok: it.filter(x=>x.type===t).every(x=>x.ok)}));
+}
+const csatWrongTips = rec => csatTypeRes(rec).filter(x=>!x.ok).map(x=>CSAT_TIP[x.t]).filter(Boolean);
 
 /* ===================== 미리보기 도구 (주소 끝에 #미리보기) =====================
    앱을 고친 뒤 이름·나이 입력과 문제 풀이 없이 바뀐 화면을 바로 보기 위한 개발용 도구입니다.
@@ -4464,8 +4497,8 @@ function roadGate(rec, I){
   if(st===1) out.push(f(3));
   else if(st===2) out.push(g(1));
   else if(st===3) out.push(g(2), f(4));
-  else if(st===4) out.push(g(4), {ok:I.rd>=5, ax:'S', s:5, sh:`독해 목표: <b>${READ_STAGE[5].nm}</b> 공부하기${I.rd>=5?'':` (지금 ${READ_STAGE[I.rd||1].nm})`}`, txt:`독해 <b>${READ_STAGE[5].nm}</b> 공부 중 이상 (지금 ${READ_STAGE[I.rd||1].nm})`});
-  else out.push(g(5), {ok:!!(rec.stages.R&&rec.stages.R.all), ax:'S', s:5, all:true, sh:`독해 목표: <b>${READ_STAGE[5].nm}</b> 다 익히기`, txt:`독해 <b>${READ_STAGE[5].nm}</b> 다 익힘`});
+  else if(st===4) out.push(g(4), {ok:I.rd>=5, ax:'S', s:5, sh:`독해 목표: <b>${READ_STAGE[5].nm}</b> 공부하기${I.rd>=5?'':` (지금 ${READ_STAGE[I.rd||1].nm})`}`, txt:`독해가 <b>${READ_STAGE[5].nm}</b> 단계에 들어서기 (지금 ${READ_STAGE[I.rd||1].nm})`});   /* 2026-12-07 "독해 수능 독해 공부 중 이상" 어색한 말 고침 */
+  else out.push(g(5), {ok:!!(rec.stages.R&&rec.stages.R.all), ax:'S', s:5, all:true, sh:`독해 목표: <b>${READ_STAGE[5].nm}</b> 다 익히기`, txt:`독해 <b>${READ_STAGE[5].nm}</b> 단계를 다 익히기`});
   return out;
 }
 /* 어휘: 지금 공부하는 단계를 다 익히면 도달하는 누적 단어 수 (화면의 "다음 수준(약 ○단어)"을 어휘 사다리 값으로 통일) */
@@ -4768,6 +4801,9 @@ function report(rec, opt={}){
   const P0=parentAnswers(rec, {st, g, s, sc, ex, meas, al, hours, goal, next, months, cards:[], info, weak});
   const gapLines = info ? flowGaps(rec, info, st, gg0, weak, P0, first) : [];
   const cards=fitCards(prescriptions(rec, st, ex, meas, weak, info, needFOf(gapLines)), al, hours, st, g);
+  /* 2026-12-07 기획안_독해세부유형 1단계: 수능형에서 이번에 틀린 유형의 푸는 법을 수능형 할 일 카드에 더함 */
+  { const tips=typeof csatWrongTips==='function' ? csatWrongTips(rec) : [];
+    cards.forEach(c=>{ if(c.f==='S' && tips.length) c.how=[...c.how, ...tips.map(t=>`이번에 틀린 유형 · ${t}`)]; }); }
   const showFirst=needsFirstStep(rec, sc, ex, meas, info);
   const P=parentAnswers(rec, {st, g, s, sc, ex, meas, al, hours, goal, next, months, cards, info, weak});
   const cardOf = fs => { const i=cards.findIndex(c=>fs.includes(c.f)); return i>=0 ? i+1 : 0; };
@@ -4792,7 +4828,7 @@ function report(rec, opt={}){
   }
 
   /* ①·②·③ 단계 → 세 축 근거 → 보완할 것 (18_flow.js) */
-  const AX = info ? flowAxes(rec, info, st, gg0, weak) : null;
+  const AX = info ? flowAxes(rec, info, st, gg0, weak, cards.some(c=>c.f==='S')) : null;
   const stageHTML = flowStageHTML(rec, info, st);
   const whyHTML = flowWhyHTML(rec, info, st, AX);
   const gapHTML = info ? flowGapHTML(info, gapLines, gapIdx, P)
