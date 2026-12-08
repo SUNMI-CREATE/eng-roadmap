@@ -910,7 +910,7 @@ body.q-shopen{overflow:hidden}
     return `<h2>개인정보 수집·이용 안내</h2>
     <ul>
       <li><b>수집 항목</b>: 이메일 주소(아이디), 보호자 이름, 구글로 로그인하면 구글 계정 식별값, 보호자가 입력한 아이 이름(별명 가능)·학년, 진단 응답과 결과</li>
-      <li><b>이용 목적</b>: 가입 승인(회원 확인), 어느 기기에서든 지난 진단 기록을 다시 보기, 다음 진단에서 이미 푼 문제를 빼기</li>
+      <li><b>이용 목적</b>: 가입 승인(회원 확인), 어느 기기에서든 지난 진단 기록을 다시 보기, 다음 진단에서 이미 푼 문제를 빼기, <b>문항과 판정 기준 개선</b>(운영자가 이메일·보호자 이름을 빼고 아이 이름을 기호로 바꾼 진단 응답·결과만 모아 분석해요. 다른 곳에 주거나 공개하지 않아요)</li>
       <li><b>보관 기간</b>: 탈퇴할 때까지. 탈퇴하면 계정과 기록을 바로 지워요. 승인되지 않은 신청은 운영자가 확인한 뒤 지울 수 있어요.</li>
       <li><b>처리 위탁·보관 장소</b>: Google Firebase(인증·데이터 저장)</li>
       <li><b>아동 정보</b>: 보호자가 직접 가입해 입력해요. 아이 이름은 실명 대신 별명을 써도 돼요.</li>
@@ -1172,6 +1172,37 @@ body.q-shopen{overflow:hidden}
     }catch(e){} })();
   };
 
+  /* ── 진단 결과 모으기 (2026-12-08 사용자: 파일럿 결과를 모아 문항 수정에 반영) ──
+     승인·승인 취소 회원 + 운영자의 users/{uid}/records 를 읽어 이름을 뺀 파일로 만듦 (규칙: 운영자는 users 읽기 가능)
+     이메일·보호자 이름·uid는 넣지 않음. 아이 이름 → "회원N-아이M" (기록 안에 같은 이름 글자가 있으면 함께 바꿈) */
+  G.collectResults = async function(rows){
+    const {fs, db} = await G.fb();
+    const mem = rows.filter(r => r.status==='approved' || r.status==='revoked');
+    if(!mem.some(r => r.uid===ADMIN_UID)) mem.push({uid:ADMIN_UID, status:'approved', admin:true});
+    const out = {app:'engRoadmap', kind:'pilot-results', at:new Date().toISOString(), policy:POLICY_VER,
+      note:'이메일·보호자 이름·계정 id 없음. 아이 이름은 회원N-아이M으로 바꿈', members:[], records:[]};
+    let n = 0;
+    for(const r of mem){
+      let snap; try{ snap = await fs.getDocs(fs.collection(db, 'users', r.uid, 'records')); }catch(e){ continue; }
+      const recs = []; snap.forEach(d => { try{ recs.push(JSON.parse(d.data().j)); }catch(e){} });
+      if(!recs.length) continue;
+      const mid = (r.uid===ADMIN_UID || r.admin) ? '운영자' : '회원' + (++n);
+      const kids = {}; let k = 0;
+      recs.sort((a,b) => (a.id||0) - (b.id||0)).forEach(rec => {
+        const nm = rec.name || '';
+        if(!(nm in kids)) kids[nm] = `${mid}-아이${++k}`;
+        let s = JSON.stringify(rec);
+        /* 두 글자 이상 이름은 글 속에 섞여 있어도 바꿈, 한 글자 이름은 값 전체가 같을 때만 */
+        if(nm.length >= 2) s = s.split(JSON.stringify(nm).slice(1,-1)).join(kids[nm]);
+        else if(nm) s = s.split(JSON.stringify(nm)).join(JSON.stringify(kids[nm]));
+        const o = JSON.parse(s); o.name = kids[nm]; o.member = mid;
+        out.records.push(o);
+      });
+      out.members.push({member:mid, status:r.status, consent:r.consent||'', old:!!r.old, kids:k, records:recs.length});
+    }
+    return out;
+  };
+
   G.adminView = async function(back, note){
     back = back || (()=>location.reload());
     put(`<section class="card">${TITLE}<p class="note">신청 목록을 불러오는 중…</p></section>`);
@@ -1206,6 +1237,10 @@ body.q-shopen{overflow:hidden}
         ${ok.map(r => row(r, r.uid===ADMIN_UID ? '<span class="note">운영자</span>' : `<span class="gt-kids">자녀 <button class="btn ghost" data-kids="-1" data-uid="${h(r.uid)}" aria-label="자녀 수 줄이기">−</button><b>${(+r.kids>0?+r.kids:KIDS_DEFAULT)}명</b><button class="btn ghost" data-kids="1" data-uid="${h(r.uid)}" aria-label="자녀 수 늘리기">+</button></span><button class="btn ghost" data-set="revoked" data-uid="${h(r.uid)}">승인 취소</button>`)).join('') || '<p class="note">아직 없어요.</p>'}</details>
       <details class="q-dt" style="margin-top:8px"><summary>거절·승인 취소 ${no.length}건</summary>
         ${no.map(r => row(r, `<button class="btn" data-set="approved" data-uid="${h(r.uid)}">승인</button>`)).join('') || '<p class="note">없어요.</p>'}</details>
+      <details class="q-dt" style="margin-top:8px"><summary>진단 결과 모으기 (문항 개선용)</summary>
+        <p class="note">승인된 회원(승인 취소 포함) 전체의 진단 기록을 파일 하나로 받아요. <b>이메일·보호자 이름은 빼고</b>, 아이 이름은 "회원1-아이1"처럼 바꿔요. 운영자 계정의 기록은 "운영자"로 따로 표시해요.</p>
+        <button class="btn primary" id="gtRes">진단 결과 내려받기</button>
+      </details>
       <details class="q-dt" style="margin-top:8px"${inline?' open':''}><summary>앱 코드 (게시 사이트용)</summary>
         <p class="note">서버에 올라간 버전: ${meta ? `${h(meta.ver)} · ${fmtD(meta.at)}` : '아직 없음'}</p>
         ${inline ? `<p class="note">이 화면(전체본)의 버전: ${h(localVer)}. 올리면 게시 사이트의 승인된 회원은 다음에 열 때 이 버전을 받아요.</p>
@@ -1231,6 +1266,15 @@ body.q-shopen{overflow:hidden}
       renderAdmin(rows, meta, back, `${r.email} → 자녀 ${next}명까지`);
       root().querySelectorAll('details').forEach((d, i) => { if(open[i]) d.open = true; });
     }));
+    $('gtRes').onclick = () => busyRun(async()=>{
+      const out = await G.collectResults(rows);
+      const txt = JSON.stringify(out, null, 1);
+      const fn = `진단결과_${out.at.slice(0,10)}.json`;
+      let saved = '';
+      if(LOCAL){ try{ const r = await fetch('/save-results', {method:'POST', headers:{'Content-Type':'application/json; charset=utf-8'}, body:txt}); if(r.ok) saved = await r.text(); }catch(e){} }
+      if(!saved){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'application/json'})); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+      return `회원 ${out.members.length}명 · 기록 ${out.records.length}개를 모았어요.${saved ? ` 컴퓨터에 저장: ${saved}` : ' 파일을 내려받았어요.'}`;
+    });
     if($('gtUp')) $('gtUp').onclick = () => busyRun(async()=>{
       const code = inline.textContent, n = Math.ceil(code.length / CHUNK);
       const {fs, db} = await G.fb(), b = fs.writeBatch(db);
@@ -1272,6 +1316,6 @@ body.q-shopen{overflow:hidden}
 })();
 </script>
 
-<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261208-0152';GATE.start();</script>
+<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261208-1127';GATE.start();</script>
 </body>
 </html>
