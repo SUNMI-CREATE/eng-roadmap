@@ -795,6 +795,19 @@ body.q-shopen{overflow:hidden}
 .rs2 .q-cok1{background:var(--ok-soft);color:var(--ok-ink)}
 .rs2 .q-cno1{background:var(--warn-soft);color:var(--warn-ink);font-weight:700}
 .rs2 .q-csn{display:block;margin-top:4px}
+/* 2026-12-11 영어감 칸 정리 (시안/영어감칸_정리_시안.html). q-fs 접두어 — 기존 클래스와 겹치지 않음 확인 */
+.rs2 .q-fsum{margin:0 0 8px;padding:9px 12px;border-radius:10px;background:var(--brand-soft, rgba(91,75,196,.08));line-height:1.6}
+.rs2 .q-fstb{width:100%;border-collapse:collapse;font-size:14px}
+.rs2 .q-fstb th,.rs2 .q-fstb td{border-bottom:1px solid var(--line, rgba(127,127,127,.25));padding:6px 5px;text-align:left;vertical-align:top}
+.rs2 .q-fstb tr:first-child th{font-size:12.5px;opacity:.75;font-weight:700}
+.rs2 .q-fstb th{white-space:nowrap;font-weight:700}
+.rs2 .q-fsc{color:var(--warn-ink);font-weight:700}
+.rs2 .q-fsc.q-fsok{color:var(--ok);font-weight:600}
+.rs2 .q-fsn{display:block;font-weight:400}
+.rs2 .q-fsft{margin-top:8px}
+.rs2 .q-fsw{display:block}
+.rs2 .q-chp{display:inline-block;font-size:13px;padding:0 9px;margin:0 3px;border-radius:999px;background:var(--warn-soft);color:var(--warn-ink);font-weight:700}
+.rs2 .q-fsdet{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line, rgba(127,127,127,.3))}
 
 /* ===== 2026-12-08 가입 승인제 화면 (04_gate.html, gt- 접두어: 기존 .gate 클래스와 겹치지 않게) ===== */
 .gt-box{max-width:520px;margin-left:auto;margin-right:auto}
@@ -811,6 +824,14 @@ body.q-shopen{overflow:hidden}
 @media (max-width:520px){ .gt-row{flex-direction:column;align-items:stretch} .gt-row .gt-btns{justify-content:flex-start} }
 .gt-kids{display:inline-flex;align-items:center;gap:4px;margin-right:4px;font-size:14px}
 .gt-kids .btn{min-width:34px;padding:4px 8px}
+/* v11 (2026-12-11) 로드맵 7단계 띠: 칸이 좁아 글자를 줄임 */
+.rs2 .q-fld7 span{font-size:11.5px;padding:6px 1px;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:560px){ .rs2 .q-fld7{gap:2px} .rs2 .q-fld7 span{font-size:10px;letter-spacing:-.4px;padding:5px 0} }
+.rs2 .q-fld8 span{font-size:11px;padding:6px 1px;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:560px){ .rs2 .q-fld8{gap:2px} .rs2 .q-fld8 span{font-size:9.5px;letter-spacing:-.5px;padding:5px 0} }   /* v13 8단계 띠 */
+.rs2 .q-arn{margin:2px 0 0;font-size:12.5px}
+.rs2 .q-fsfix{margin-top:10px}
+.rs2 .q-fsfix .q-nw{white-space:nowrap}
 
 </style>
 </head>
@@ -1316,6 +1337,6 @@ body.q-shopen{overflow:hidden}
 })();
 </script>
 
-<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261208-1127';GATE.start();</script>
+<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261212-0035';GATE.start();</script>
 </body>
 </html>
