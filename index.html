@@ -884,6 +884,13 @@ body.q-shopen{overflow:hidden}
 @media (min-width:700px){ .gl-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 10px} .gl-wrap>.gl-hero,.gl-wrap>.gl-more{grid-column:1/-1} }
 @media print{ .gl-hero{-webkit-print-color-adjust:exact;print-color-adjust:exact} .gl-wrap .gl-card{break-inside:avoid} }
 
+/* v14 (2026-12-12) 앞선 아이의 남은 시간 활용 안내 (18_flow.js flowLeadTipHTML) */
+.rs2 .q-lead{background:#efeafe;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14.5px;line-height:1.6}
+.rs2 .q-lead ol{margin:4px 0 0;padding-left:20px}
+.rs2 .q-lead li{margin:3px 0}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rs2 .q-lead{background:#2a2443} }
+:root[data-theme="dark"] .rs2 .q-lead{background:#2a2443}
+
 </style>
 </head>
 <body>
@@ -1388,6 +1395,6 @@ body.q-shopen{overflow:hidden}
 })();
 </script>
 
-<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261212-2102';GATE.start();</script>
+<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261212-2143';GATE.start();</script>
 </body>
 </html>
