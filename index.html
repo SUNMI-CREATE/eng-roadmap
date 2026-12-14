@@ -1322,7 +1322,10 @@ body.q-shopen .q-jback{display:none}
         /* 두 글자 이상 이름은 글 속에 섞여 있어도 바꿈, 한 글자 이름은 값 전체가 같을 때만 */
         if(nm.length >= 2) s = s.split(JSON.stringify(nm).slice(1,-1)).join(kids[nm]);
         else if(nm) s = s.split(JSON.stringify(nm)).join(JSON.stringify(kids[nm]));
-        const o = JSON.parse(s); o.name = kids[nm]; o.member = mid;
+        let o = JSON.parse(s);
+        /* 2026-12-14: 옛 단계 번호(어휘 6단계·독해 5/7단계)로 저장된 기록도 앱 화면과 같은 새 번호로 바꿔서 내보냄 (파일끼리 숫자를 바로 비교할 수 있게). 바꾼 기록은 scaleFixed:true */
+        try{ if(typeof window.migrateRec==='function' && (o.vscale!==7 || o.rscale!==8)){ o = window.migrateRec(o); o.scaleFixed = true; } }catch(e){}
+        o.name = kids[nm]; o.member = mid;
         out.records.push(o);
       });
       out.members.push({member:mid, status:r.status, consent:r.consent||'', old:!!r.old, kids:k, records:recs.length});
@@ -1456,6 +1459,6 @@ body.q-shopen .q-jback{display:none}
 })();
 </script>
 
-<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261214-1434';GATE.start();</script>
+<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261214-2150';GATE.start();</script>
 </body>
 </html>
