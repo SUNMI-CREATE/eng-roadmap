@@ -866,7 +866,7 @@ body.q-shopen{overflow:hidden}
 .gl-hb em.gl-okt{color:var(--gl-ok)}.gl-hb em.gl-unt{color:var(--gl-un)}
 .gl-verdict{font-size:13.5px;background:var(--gl-unb);border-radius:10px;padding:7px 10px;margin-top:6px;line-height:1.5}.gl-verdict span{font-size:11.5px;font-weight:700;color:var(--gl-un);margin-right:6px}
 .gl-verdict.gl-vok{background:var(--gl-okb)}.gl-verdict.gl-vok span{color:var(--gl-ok)}
-.gl-gl{display:grid;grid-template-columns:92px minmax(0,1fr) 84px;align-items:center;gap:6px;padding:2px 6px;border-radius:8px;font-size:13px}
+.gl-gl{display:grid;grid-template-columns:116px minmax(0,1fr) 84px;align-items:center;gap:6px;padding:2px 6px;border-radius:8px;font-size:13px}
 .gl-gl.gl-now{background:var(--gl-pu2);font-weight:700}.gl-gn{white-space:nowrap}.gl-gs{font-size:12px;text-align:right;color:var(--sub)}
 .gl-gu{display:flex;gap:3px}.gl-gu i,.gl-gleg i{flex:1;max-width:22px;height:14px;border-radius:3px;background:var(--line);display:inline-block}
 .gl-gu i.gl-uok,.gl-gleg i.gl-uok{background:var(--gl-ok)}.gl-gu i.gl-uno,.gl-gleg i.gl-uno{background:var(--gl-no)}
@@ -938,6 +938,14 @@ body.q-shopen .q-jback{display:none}
 @media print{.q-jback{display:none!important}}
 /* 2026-12-12 사용자: 휴대폰 ① 독해·문법 줄 왼쪽 칸(72px)이 넓어 글이 좁게 줄바꿈 → 이름 길이만큼만 */
 @media (max-width:560px){.rs2 .q-stgcmp{grid-template-columns:auto 1fr;gap:4px 10px}}
+
+/* 2026-12-16 세 영역을 8단계 숫자로 */
+.gl-areas{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.gl-areas span{font-size:12.5px;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.gl-gn small{display:inline-block;min-width:24px;margin-right:4px;font-size:11px;font-weight:400;color:var(--sub);text-align:center}
+.rs2 .q-mlad small{font-size:10.5px;line-height:1.2;margin-bottom:3px;color:var(--sub);white-space:nowrap}
+.rs2 .q-mlad>.n small{color:var(--nwc);font-weight:700}
+.rs2 .q-stgcmp .q-nw,.rs2 .q-mlad b{white-space:nowrap}
+@media (max-width:560px){.rs2 .q-mlad b{font-size:11px}}
 
 </style>
 </head>
@@ -1459,6 +1467,6 @@ body.q-shopen .q-jback{display:none}
 })();
 </script>
 
-<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261216-2214';GATE.start();</script>
+<script>window.GATE_REQUIRED=true;window.SHELL_BUILD='20261216-2309';GATE.start();</script>
 </body>
 </html>
